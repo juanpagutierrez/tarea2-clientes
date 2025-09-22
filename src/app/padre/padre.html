@@ -1,0 +1,25 @@
+<h1>Lista de Usuarios</h1>
+
+<div class="padre-container">
+
+    <div class="padre-list">
+    @if (!hijos().length) {
+        <p>No hay Usuarios</p>
+    }
+    @for (item of hijos(); track item; let i = $index) {
+        <app-hijo-item
+            [title]="item"
+            [index]="i + 1"
+            (onSelected)="handleHijoSelected($event)">
+        </app-hijo-item>
+    }
+    </div>
+    <div class="padre-details">
+    @if (selectedHijo()) {
+        <app-hijo-details
+            [title]="selectedHijo()"
+            (back)="backToList()">
+        </app-hijo-details>
+    }
+    </div>
+</div>
