@@ -7,7 +7,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
   styleUrls: ['./hijo-details.scss']
 })
 export class HijoDetails {
-  @Input() title: string | null = null;   // <-- aquí
+  @Input() title: string | null = null;
   @Output() back: EventEmitter<void> = new EventEmitter();
 
   goBack() {
